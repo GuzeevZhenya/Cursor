@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фронтенд Junior+ и Middle, Минск</title>
+  <style>
+    :root { color-scheme: light; --ink: #2a241c; --muted: #6d6256; --line: #e4d8c8; --paper: #f6f1e7; --card: #fffdf8; --rust: #8a3d22; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "Segoe UI", "Helvetica Neue", sans-serif; }
+    header, main { width: min(760px, 100%); margin: 0 auto; padding: 16px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; font-weight: 600; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-size: 1.45rem; margin: 28px 0 8px; }
+    h3 { font-size: 1.15rem; margin: 0 0 8px; }
+    p, li { margin: 0 0 10px; }
+    a { color: var(--rust); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    nav a { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; text-decoration: none; }
+    .lead, .muted { color: var(--muted); }
+    article, .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+    .note { background: #f3e4d4; border-radius: 12px; padding: 10px 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .scroll { overflow-x: auto; }
+    label.row { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+    input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; }
+    button { background: var(--rust); color: white; border: 0; border-radius: 999px; padding: 8px 12px; font: inherit; }
+    .hours { font-weight: 400; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">Минск · rabota.by · 6–7 декабря 2026 · ветка feature/frontend-minsk</p>
+    <h1>Фронтенд Junior+ и Middle</h1>
+    <p class="lead">Что просят офисные вакансии Минска и в каком порядке это учить с нуля. Галочки хранятся в этом браузере.</p>
+    <nav>
+      <a href="#ask">Что просят</a>
+      <a href="#jobs">Карточки</a>
+      <a href="#path">Порядок</a>
+      <a href="#skip">Не покупать</a>
+    </nav>
+  </header>
+  <main>
+    <p id="progress" class="muted">Отмечено 0 из 8.</p>
+    <button id="reset" type="button">Сбросить отметки</button>
+
+    <section id="ask">
+      <h2>Что просят</h2>
+      <p>Чистых вакансий Frontend уровня Junior+ и Middle на 6 декабря было три, все в Минске и все в офисе. Удалённой чистой фронтенд-ставки этого грейда в выборке не было.</p>
+      <article>
+        <h3>Обязательно почти везде</h3>
+        <ul>
+          <li>JavaScript ES6+, в том числе асинхронность и event loop</li>
+          <li>React: компоненты, хуки, состояние, рендер</li>
+          <li>TypeScript</li>
+          <li>Redux или другой способ хранить состояние, плюс REST</li>
+          <li>HTML, CSS, Flexbox, Grid, вёрстка по макету</li>
+          <li>Git и умение довести фичу самому</li>
+        </ul>
+        <p class="note">Next.js, тесты, сокеты, Docker и английский в большинстве карточек стоят в плюсах. Английский обязателен у Grymala (B1), это уже Middle+/Senior и Shopify.</p>
+      </article>
+    </section>
+
+    <section id="jobs">
+      <h2>Карточки</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Вакансия</th><th>Формат</th><th>Опыт</th><th>Деньги</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://rabota.by/vacancy/139250803">Софтнетикс, Frontend React</a></td><td>офис, Немига</td><td>1+ год React и Redux</td><td>600–3 500 $ на руки</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/136786936">МДА, Middle Frontend</a></td><td>офис, ул. Программистов</td><td>2–3 года</td><td>не указана</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/138476543">МДА, fullstack React и BFF</a></td><td>офис</td><td>от 6 месяцев плюс Node и SQL</td><td>не указана</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/139991903">Сбер Банк, JS fullstack</a></td><td>офис</td><td>1–3 года, ещё Python</td><td>не указана</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/139854554">Белвнешреклама</a></td><td>только офис</td><td>Vue или React/Next и PHP</td><td>2 500–3 500 Br на руки</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Спортдата просит PixiJS, не React. Holiverse и Grymala — от 3 лет и другой стек. Поиск: <a href="https://rabota.by/search/vacancy?text=Frontend&area=1002&search_field=name">Frontend в Минске</a>.</p>
+    </section>
+
+    <section id="path">
+      <h2>Порядок учёбы</h2>
+      <p>Ось — <a href="https://app.redev.by/dashboard">app.redev.by</a>. Рядом официальные учебники. Stepik только как тренажёр после темы. Udemy 6 декабря из этой сети не открылся, поэтому его здесь нет.</p>
+
+      <article>
+        <label class="row"><input type="checkbox" data-week="1"><span>1. HTML и CSS <span class="hours">модуль SHAC, около 3 недель</span></span></label>
+        <p><a href="https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content">Структура HTML, MDN</a>, <a href="https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Styling_basics">основы CSS, MDN</a>. Если нужно ревью макета: <a href="https://htmlacademy.ru/intensive/htmlcss">HTML Academy, вёрстка</a>.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="2"><span>2. JavaScript целиком <span class="hours">модуль SMJS</span></span></label>
+        <p>На Redev: типы, функции, объекты, массивы, прототип, замыкание, class, затем callback, Promise, async/await, Event Loop и fetch. Учебник, который не заменяют курсом: <a href="https://learn.javascript.ru/">learn.javascript.ru</a>. Точечно: <a href="https://learn.javascript.ru/prototype-inheritance">прототипы</a>, <a href="https://learn.javascript.ru/event-loop">event loop</a>, <a href="https://learn.javascript.ru/async">async</a>, <a href="https://learn.javascript.ru/fetch">fetch</a>.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="3"><span>3. React до Redux <span class="hours">блоки 1–4 модуля SRRR</span></span></label>
+        <p><a href="https://app.redev.by/courses/srrr">Модуль React</a>: Vite, JSX, state, события, useEffect, роутер, формы, Axios, TanStack Query. Документация: <a href="https://react.dev/learn">react.dev/learn</a>.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="4"><span>4. TypeScript <span class="hours">модуль STS</span></span></label>
+        <p><a href="https://app.redev.by/courses/ts">Модуль TypeScript</a>: strict, union, narrowing, generics, потом типы в React и в RTK. Рядом <a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a> и <a href="https://react.dev/learn/typescript">React и TypeScript</a>.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="5"><span>5. Redux, RTK и финальный проект</span></label>
+        <p>Вернуться в React, блоки 5–6: Redux Toolkit, RTK Query, проект и техсобес на платформе. Это закрывает обязательный блок Софтнетикс и МДА.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="6"><span>6. Git с первых практических работ</span></label>
+        <p><a href="https://git-scm.com/book/ru/v2">Pro Git по-русски</a>. Плейлист: <a href="https://www.youtube.com/playlist?list=PLDyvV36pndZEgSRzWGuXFrTRUFuAAMciE">крэш-курс Git и GitHub</a>.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="7"><span>7. Тесты, Next.js и собеседование — после основы</span></label>
+        <p>Тесты: глава Vitest и RTL в модуле React, затем <a href="https://testing-library.com/docs/react-testing-library/intro/">Testing Library</a>. Next.js как плюс, не как первый курс: <a href="https://nextjs.org/docs/app/getting-started">App Router</a>. Устные вопросы: <a href="https://devsobes.ru/voprosy">devsobes.ru</a>. Тренажёры Stepik, максимум два: <a href="https://stepik.org/course/226465">JavaScript к собесу</a> и <a href="https://stepik.org/course/227795">TypeScript к собесу</a>.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="8"><span>8. Модуль AI agents на Redev — последним</span></label>
+        <p><a href="https://app.redev.by/courses/ai-agents">AI agents</a>: Claude Code, скиллы, хуки, MCP. В обязательных требованиях Junior+ и Middle его нет.</p>
+      </article>
+    </section>
+
+    <section id="skip">
+      <h2>Не покупать пачкой</h2>
+      <p>Не ставить вместо учебника курсы на сотни уроков: <a href="https://stepik.org/course/134850">134850</a>, <a href="https://stepik.org/course/177315">177315</a>, <a href="https://stepik.org/course/253160">253160</a>, <a href="https://stepik.org/course/267483">BigTech</a>, <a href="https://stepik.org/course/252262">клон YouTube на Next</a>, <a href="https://stepik.org/course/296298">бесплатный React без проверки</a>. Английский — один курс и только параллельно: <a href="https://stepik.org/course/95468">A0–A1</a> или <a href="https://stepik.org/course/119270">грамматика</a>, если школьная база ещё есть.</p>
+      <p class="note">При 12–15 часах в неделю путь до уверенного Junior+ занимает около полугода. Middle в этих карточках — те же темы плюс 2–3 года коммерческой работы, не ещё один платный курс.</p>
+    </section>
+  </main>
+  <script>
+    const KEY = "frontend-minsk-steps";
+    const boxes = [...document.querySelectorAll("[data-week]")];
+    const progress = document.getElementById("progress");
+    function read() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
+    function paint() {
+      const ids = new Set(read());
+      boxes.forEach((box) => { box.checked = ids.has(box.dataset.week); });
+      progress.textContent = "Отмечено " + ids.size + " из " + boxes.length + ".";
+    }
+    boxes.forEach((box) => box.addEventListener("change", () => {
+      const ids = new Set(read());
+      if (box.checked) ids.add(box.dataset.week); else ids.delete(box.dataset.week);
+      localStorage.setItem(KEY, JSON.stringify([...ids]));
+      paint();
+    }));
+    document.getElementById("reset").addEventListener("click", () => { localStorage.removeItem(KEY); paint(); });
+    paint();
+  </script>
+</body>
+</html>
