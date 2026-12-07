@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Что купить под эти вакансии</title>
+  <style>
+    :root { color-scheme: light; --ink: #2a241c; --muted: #6d6256; --line: #e4d8c8; --paper: #f6f1e7; --card: #fffdf8; --rust: #8a3d22; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "Segoe UI", "Helvetica Neue", sans-serif; }
+    header, main { width: min(760px, 100%); margin: 0 auto; padding: 16px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; font-weight: 600; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-size: 1.45rem; margin: 28px 0 8px; }
+    h3 { font-size: 1.15rem; margin: 0 0 8px; }
+    p, li { margin: 0 0 10px; }
+    a { color: var(--rust); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    nav a { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; text-decoration: none; }
+    .lead, .muted { color: var(--muted); }
+    article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+    .note { background: #f3e4d4; border-radius: 12px; padding: 10px 12px; }
+    ol.buy { padding-left: 1.2rem; }
+    ol.buy li { margin-bottom: 14px; }
+    .tag { display: inline-block; background: #f3e4d4; border-radius: 999px; padding: 2px 8px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">Девять ссылок · 7 декабря 2026 · ветка feature/plan-pokupok</p>
+    <h1>Что купить и в каком порядке</h1>
+    <p class="lead">Одна покупка за раз. Следующую не открывать, пока предыдущая не пройдена. Цена не была критерием, последовательность — да.</p>
+    <nav>
+      <a href="#buy">Покупки</a>
+      <a href="#when">Когда откликаться</a>
+      <a href="#out">Вне списка</a>
+    </nav>
+  </header>
+  <main>
+    <section id="buy">
+      <h2>Девять покупок</h2>
+      <ol class="buy">
+        <li><span class="tag">1</span> <a href="https://stepik.org/course/304520">Профессия L1</a>. Windows, сеть, Active Directory, заявки. Ядро для Ozon, «Перспективных решений» и GMY.</li>
+        <li><span class="tag">2</span> <a href="https://stepik.org/course/252926">Продвинутый Excel</a>. Ozon требует MS Office. Другие курсы Excel из списка не брать.</li>
+        <li><span class="tag">3</span> <a href="https://stepik.org/course/305653">Junior IT Support</a>. Звонки, заявки, база знаний.</li>
+        <li><span class="tag">4</span> <a href="https://stepik.org/course/303060">Эникейщик</a>. Сборка ПК и периферия под кассы, сканеры и принтеры Ozon.</li>
+        <li><span class="tag">5</span> <a href="https://stepik.org/course/198983">Linux с нуля</a>. 147 оценок. После первых откликов, не до них.</li>
+        <li><span class="tag">6</span> Английский только ради GMY. Один курс: <a href="https://stepik.org/course/95468">A0–A1</a> или <a href="https://stepik.org/course/119270">грамматика</a>, если школьная база есть. Резюме на английском.</li>
+        <li><span class="tag">7</span> <a href="https://stepik.org/course/282359">Сети, Switching and Routing</a>, если после L1 всё ещё плывут TCP/IP, DNS и DHCP. Курс с Mikrotik не покупать.</li>
+        <li><span class="tag">8</span> <a href="https://stepik.org/course/275838">PowerShell</a> после Active Directory. У Ozon в инструментах есть PS Tools.</li>
+        <li><span class="tag">9</span> <a href="https://www.it-academy.by/course/relyatsionnye-bazy-dannykh-i-sql/">SQL в IT-Academy</a> отдельно под ИВЦ Минфина и банковскую L1 Водорода.</li>
+      </ol>
+    </section>
+
+    <section id="when">
+      <h2>Когда откликаться</h2>
+      <article>
+        <h3>После покупок 1 и 3</h3>
+        <p><a href="https://rabota.by/vacancy/139672770">ЦИТ Мингорисполкома</a> — опыт не требуется, на руки около 2 000–2 300 Br. <a href="https://rabota.by/vacancy/139545299">Контакт-центр Агентства</a> — базовый Windows, ночные смены, карточка перспективная.</p>
+      </article>
+      <article>
+        <h3>После эникейщика и повтора Active Directory</h3>
+        <p><a href="https://rabota.by/vacancy/139724074">Перспективные решения</a>, 2 400 Br после испытательного, в тексте просят год поддержки. <a href="https://rabota.by/vacancy/139763761">GMY</a>, от 2 300 Br, вечер по Минску, обучение обещают. <a href="https://hh.ru/vacancy/138903693">Ozon</a>, сутки через трое у Королёва Стана. Курс не заменяет опыт парка техники: в письме описать учебные стенды.</p>
+      </article>
+    </section>
+
+    <section id="out">
+      <h2>Эти две ссылки другим курсом</h2>
+      <article>
+        <h3><a href="https://rabota.by/vacancy/139892470">Инженер-программист AI/ML</a></h3>
+        <p>Python, LangChain, RAG, дообучение моделей. Курсы поддержки эту карточку не закрывают. В очередь покупок её не ставить.</p>
+      </article>
+      <article>
+        <h3><a href="https://rabota.by/vacancy/139747144">Приорбанк, сопровождение ПО</a></h3>
+        <p>Tomcat, WebLogic, HAProxy, IIS, Liferay, Linux и Windows Server. Имеет смысл только после Linux. Готового курса под этот стек в проверенном списке Stepik нет.</p>
+      </article>
+      <article>
+        <h3><a href="https://rabota.by/vacancy/139462031">Водород L1</a> и <a href="https://rabota.by/vacancy/139911720">ИВЦ</a></h3>
+        <p>Банковская система, SQL, Windows Server, СЭД. Сначала первая линия, SQL — девятым шагом.</p>
+      </article>
+      <p class="note">Не покупать под этот набор: второй вводный help desk, Zabbix до Linux, n8n, вайб-кодинг, 1С, фронтенд и пачку английского.</p>
+    </section>
+  </main>
+</body>
+</html>
