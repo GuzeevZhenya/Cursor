@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Техподдержка L1 и L2, Минск</title>
+  <style>
+    :root { color-scheme: light; --ink: #2a241c; --muted: #6d6256; --line: #e4d8c8; --paper: #f6f1e7; --card: #fffdf8; --rust: #8a3d22; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "Segoe UI", "Helvetica Neue", sans-serif; }
+    header, main { width: min(760px, 100%); margin: 0 auto; padding: 16px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; font-weight: 600; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-size: 1.45rem; margin: 28px 0 8px; }
+    h3 { font-size: 1.15rem; margin: 0 0 8px; }
+    p, li { margin: 0 0 10px; }
+    a { color: var(--rust); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    nav a { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; text-decoration: none; }
+    .lead, .muted { color: var(--muted); }
+    article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+    .note { background: #f3e4d4; border-radius: 12px; padding: 10px 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .scroll { overflow-x: auto; }
+    label.row { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+    input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; }
+    button { background: var(--rust); color: white; border: 0; border-radius: 999px; padding: 8px 12px; font: inherit; }
+    .hours { font-weight: 400; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">Минск · rabota.by · 6–7 декабря 2026 · ветка feature/tehpodderzhka</p>
+    <h1>Техподдержка L1, потом L2</h1>
+    <p class="lead">Отдельная профессия от фронтенда. Вакансий больше, почти всё в офисе, вход ниже.</p>
+    <nav>
+      <a href="#line">Две линии</a>
+      <a href="#jobs">Карточки</a>
+      <a href="#path">Порядок</a>
+      <a href="#gos">Где ещё учат</a>
+    </nav>
+  </header>
+  <main>
+    <p id="progress" class="muted">Отмечено 0 из 8.</p>
+    <button id="reset" type="button">Сбросить отметки</button>
+
+    <section id="line">
+      <h2>Две линии</h2>
+      <article>
+        <h3>Первая линия</h3>
+        <p>Речь, звонки, заявки, Windows как уверенный пользователь, Word и Excel. Сети, Active Directory и английский на самом простом входе часто не обязательны.</p>
+      </article>
+      <article>
+        <h3>Технический L1 и L2</h3>
+        <p>Windows уже как администратор, TCP/IP, DNS, DHCP, VPN, Active Directory или Microsoft 365, RDP и AnyDesk. Linux, SQL, Zabbix и Grafana — у платформенной второй линии, не на старте. Английский нужен GMY, Specific-Group и удалённым международным ставкам.</p>
+      </article>
+    </section>
+
+    <section id="jobs">
+      <h2>Карточки, которые открывались 7 декабря</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Вакансия</th><th>Вход</th><th>Деньги</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://rabota.by/vacancy/139672770">ЦИТ Мингорисполкома</a></td><td>опыт не требуется, консультации по программам</td><td>около 2 000–2 300 Br на руки</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/139545299">Агентство, контакт-центр + L1</a></td><td>базовый Windows, ночные смены</td><td>не указана</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/139724074">Перспективные решения</a></td><td>от года, Windows 10/11, TCP/IP, DNS, DHCP</td><td>2 400 Br после испытательного</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/139763761">GMY, IT Support</a></td><td>Windows, M365, AD, английский, вечер по Минску</td><td>от 2 300 Br</td></tr>
+            <tr><td><a href="https://hh.ru/vacancy/138903693">Ozon, поддержка</a></td><td>домен, AD, кассы и ТСД, сутки через трое</td><td>не указана</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/139911720">ИВЦ Минфина</a></td><td>от 2 лет, Windows Server, MSSQL, СЭД</td><td>не указана</td></tr>
+            <tr><td><a href="https://rabota.by/vacancy/139462031">Водород, L1</a></td><td>банковское ПО, SQL, Jira</td><td>не указана</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><a href="https://rabota.by/vacancy/139747144">Приорбанк</a> (Tomcat, WebLogic, HAProxy) и <a href="https://rabota.by/vacancy/139892470">инженер AI/ML</a> в эту лестницу не входят. Это другие профессии.</p>
+    </section>
+
+    <section id="path">
+      <h2>Порядок</h2>
+      <article>
+        <label class="row"><input type="checkbox" data-week="1"><span>1. Профессия L1 <span class="hours">купить первым</span></span></label>
+        <p><a href="https://stepik.org/course/304520">Stepik 304520</a>. Windows, сеть, Active Directory, заявки. Ядро для Ozon, «Перспективных решений» и GMY.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="2"><span>2. Один Excel</span></label>
+        <p><a href="https://stepik.org/course/252926">Продвинутый Excel</a>, 5.0 и 29 оценок. Или <a href="https://www.it-academy.by/course/prakticheskiy-excel/">Практический Excel в IT-Academy</a>. Курсы «Excel с нуля» вторым и третьим не брать.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="3"><span>3. Речь и заявки</span></label>
+        <p><a href="https://stepik.org/course/305653">Junior IT Support</a>. После этого отклик на ЦИТ и контакт-центр.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="4"><span>4. Железо, один курс</span></label>
+        <p><a href="https://stepik.org/course/303060">Эникейщик</a>: сборка, принтеры, периферия. Под кассы и сканеры Ozon. Второй курс help desk рядом не нужен.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="5"><span>5. Отклики на техническую линию</span></label>
+        <p>Перспективные решения, GMY, Ozon. Для GMY резюме на английском. Один языковой курс, если фраза не читается: <a href="https://stepik.org/course/95468">A0–A1</a> или <a href="https://stepik.org/course/119270">грамматика</a>.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="6"><span>6. Linux</span></label>
+        <p><a href="https://stepik.org/course/198983">Linux с нуля до сертификата</a>, 5.0 и 147 оценок. Плюс у Ozon и ступень к ИВЦ.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="7"><span>7. Сеть и PowerShell — если база уже есть</span></label>
+        <p>Сеть, только если TCP/IP всё ещё плавает: <a href="https://stepik.org/course/282359">Switching and Routing</a>. Mikrotik в этих карточках нет, второй сетевой курс не брать. <a href="https://stepik.org/course/275838">PowerShell</a> после Active Directory.</p>
+      </article>
+      <article>
+        <label class="row"><input type="checkbox" data-week="8"><span>8. SQL отдельно, под банк и ИВЦ</span></label>
+        <p><a href="https://www.it-academy.by/course/relyatsionnye-bazy-dannykh-i-sql/">Реляционные базы, IT-Academy</a>. Водород и ИВЦ этим курсом эникейщика не закрываются. <a href="https://stepik.org/course/260635">Support L2</a> и <a href="https://stepik.org/course/279622">Zabbix</a> — только после Linux.</p>
+      </article>
+    </section>
+
+    <section id="gos">
+      <h2>Государственные и частные курсы</h2>
+      <p>У <a href="https://gsz.gov.by/registration/training-course/public/list/">службы занятости</a> отдельной переподготовки на help desk 6 декабря не было. Близко только <a href="https://gsz.gov.by/registration/training-course/9970/public-view/">электронный офис, 10 дней</a>, если ПК пока слабый и человек стоит на учёте.</p>
+      <p>IT-Academy: страница <a href="https://www.it-academy.by/specialization/administrirovnie-veb-sistem/">администрирования</a> открылась, отдельного Help Desk там не было. Полезны Excel, SQL и <a href="https://www.it-academy.by/course/osnovy-kiberbezopasnosti/">основы кибербезопасности</a>. DevOps на той витрине — после L2. У Belhard курса первой линии в каталоге в тот день не нашлось.</p>
+    </section>
+  </main>
+  <script>
+    const KEY = "tehpodderzhka-steps";
+    const boxes = [...document.querySelectorAll("[data-week]")];
+    const progress = document.getElementById("progress");
+    function read() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
+    function paint() {
+      const ids = new Set(read());
+      boxes.forEach((box) => { box.checked = ids.has(box.dataset.week); });
+      progress.textContent = "Отмечено " + ids.size + " из " + boxes.length + ".";
+    }
+    boxes.forEach((box) => box.addEventListener("change", () => {
+      const ids = new Set(read());
+      if (box.checked) ids.add(box.dataset.week); else ids.delete(box.dataset.week);
+      localStorage.setItem(KEY, JSON.stringify([...ids]));
+      paint();
+    }));
+    document.getElementById("reset").addEventListener("click", () => { localStorage.removeItem(KEY); paint(); });
+    paint();
+  </script>
+</body>
+</html>
