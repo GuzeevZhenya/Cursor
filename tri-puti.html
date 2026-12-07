@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Три пути и разбор Stepik</title>
+  <style>
+    :root { color-scheme: light; --ink: #2a241c; --muted: #6d6256; --line: #e4d8c8; --paper: #f6f1e7; --card: #fffdf8; --rust: #8a3d22; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "Segoe UI", "Helvetica Neue", sans-serif; }
+    header, main { width: min(760px, 100%); margin: 0 auto; padding: 16px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; font-weight: 600; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-size: 1.45rem; margin: 28px 0 8px; }
+    h3 { font-size: 1.15rem; margin: 0 0 8px; }
+    p, li { margin: 0 0 10px; }
+    a { color: var(--rust); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    nav a { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; text-decoration: none; }
+    .lead, .muted { color: var(--muted); }
+    article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+    .note { background: #f3e4d4; border-radius: 12px; padding: 10px 12px; }
+    .num { font-family: Georgia, serif; font-size: 1.8rem; color: var(--rust); margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">Смена работы в 30 · 6–7 декабря 2026 · ветка feature/tri-puti</p>
+    <h1>Три пути, один за раз</h1>
+    <p class="lead">Фронтенд, поддержка и аналитика не учатся одновременно. Второй трек не начинать, пока по первому нет ни одного собеседования.</p>
+    <nav>
+      <a href="#one">Фронтенд</a>
+      <a href="#two">Поддержка</a>
+      <a href="#three">Мимо кода</a>
+      <a href="#skip">Что отложить</a>
+    </nav>
+  </header>
+  <main>
+    <section id="one">
+      <article>
+        <p class="num">1</p>
+        <h3>Фронтенд, офис в Минске</h3>
+        <p>Рынок узкий: несколько карточек Junior+ и Middle, почти все в офисе. Учить с начала: HTML и CSS, JavaScript до Event Loop и fetch, React до Redux, TypeScript, потом Redux Toolkit и проект. Площадка — <a href="https://app.redev.by/dashboard">Redev</a>, учебник — <a href="https://learn.javascript.ru/">learn.javascript.ru</a>.</p>
+        <p>Из Stepik только тренажёры после темы: <a href="https://stepik.org/course/226465">JavaScript к собесу</a> и <a href="https://stepik.org/course/227795">TypeScript к собесу</a>. Подробный порядок — на ветке <span class="muted">feature/frontend-minsk</span>, файл frontend-minsk.html.</p>
+      </article>
+    </section>
+    <section id="two">
+      <article>
+        <p class="num">2</p>
+        <h3>Техподдержка, потом L2</h3>
+        <p>Вакансий больше, вход с нуля есть. Деньги на первой линии чаще 1 300–3 000 Br, английский нужен не везде. Порядок покупок: L1, один Excel, речь и заявки, эникейщик, затем отклики, потом Linux.</p>
+        <p>Карточки и курсы — ветка <span class="muted">feature/tehpodderzhka</span>. Короткий список покупок под конкретные ссылки — ветка <span class="muted">feature/plan-pokupok</span>.</p>
+      </article>
+    </section>
+    <section id="three">
+      <article>
+        <p class="num">3</p>
+        <h3>Смена мимо кода</h3>
+        <p>Если интерфейсы писать не хочется. Один живой курс, страница открыта 7 декабря: <a href="https://stepik.org/course/133779">бизнес-аналитик в IT</a>, 4.8 из 154 отзывов. Внутри Excel, SQL, Power BI, BPMN, ТЗ, User Story и Jira. Перед покупкой открыть на rabota.by фильтр «бизнес-аналитик, Минск» и сверить, что просят именно это.</p>
+        <p>1С — четвёртый вариант и только если готовы сидеть в учёте. Из списка берётся один стартовый курс, не максимальный пакет и не курс нейросетей для 1С. Страницы 1С в этот заход повторно не открывались, поэтому в маршрут по умолчанию они не поставлены: <a href="https://stepik.org/course/185939">программирование для начинающих</a>, <a href="https://stepik.org/course/280310">лёгкий старт</a>, <a href="https://stepik.org/course/281524">тренажёр</a>.</p>
+      </article>
+    </section>
+    <section id="skip">
+      <h2>Что не ставить первым ни в один путь</h2>
+      <article>
+        <h3>Вайб-кодинг, n8n и общие нейросети</h3>
+        <p>Их не было в обязательных требованиях ни фронтенд-карточек Минска, ни первой линии поддержки. Это инструмент после профессии. Сюда же 3D-печать и ликбез по взлому: для поддержки ближе короткий курс основ кибербезопасности IT-Academy, не отдельный курс по нападению.</p>
+      </article>
+      <article>
+        <h3>Пачка английского</h3>
+        <p>Один курс. Старт с нуля: <a href="https://stepik.org/course/95468">Активный английский A0–A1</a>, продолжение <a href="https://stepik.org/course/100718">A2</a> только после него. Если база со школы есть: <a href="https://stepik.org/course/119270">грамматический тренажёр</a>. Остальные английские курсы из списка закрывают ту же роль хуже.</p>
+      </article>
+      <article>
+        <h3>Длинные курсы JavaScript на Stepik</h3>
+        <p>Не заменяют Redev и учебник: <a href="https://stepik.org/course/134850">для начинающих</a>, <a href="https://stepik.org/course/177315">для опытных</a>, <a href="https://stepik.org/course/253160">программа на 516 уроков</a>, <a href="https://stepik.org/course/267483">BigTech</a>, <a href="https://stepik.org/course/252262">Next.js-клон</a>. Запасной практикум, если учебника мало: <a href="https://stepik.org/course/130339">JavaScript Advanced</a>.</p>
+      </article>
+      <p class="note">Выбор простой. Нужны интерфейсы и офис Минска — путь 1. Нужна работа быстрее — путь 2. Код не нравится — путь 3, один курс аналитика и сверка с вакансиями.</p>
+    </section>
+  </main>
+</body>
+</html>
