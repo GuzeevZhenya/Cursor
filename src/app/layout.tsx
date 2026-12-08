@@ -15,9 +15,11 @@ const literata = Literata({
 });
 
 export const metadata: Metadata = {
-  title: "Полгода до плана",
-  description:
-    "Учебный маршрут под вакансии планировщика производства и мерчендайзера в Серволюксе: курсы, недели и кейс в Excel.",
+  title: {
+    default: "Техподдержка с нуля",
+    template: "%s — Техподдержка с нуля",
+  },
+  description: "Курсы L1 и L2, база Linux, вакансии Беларуси и удалёнка, книга и видео.",
 };
 
 export default function RootLayout({

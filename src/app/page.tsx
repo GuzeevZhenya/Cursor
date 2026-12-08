@@ -1,108 +1,66 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { vacancies } from "@/lib/plan";
+import { PageIntro } from "@/components/page-intro";
+import { coverage, studyPath } from "@/lib/support";
+
+export const metadata: Metadata = {
+  title: "Порядок учёбы",
+  description: "L1, L2, база Linux и сеть: в каком порядке закрывать вакансию техподдержки.",
+};
+
+const pages = [
+  { href: "/vacancies", title: "Вакансии в офисе", text: "Минск, без опыта: от 1 300 до 3 000 Br." },
+  { href: "/remote", title: "Удалёнка", text: "8 карточек в Беларуси и 197 на hh без опыта." },
+  { href: "/courses", title: "Курсы", text: "Два платных Stepik, бесплатные Linux, сеть и SQL." },
+  { href: "/materials", title: "Книга и ролики", text: "Одна книга про заявки и бесплатные разборы на YouTube." },
+  { href: "/weeks", title: "12 недель", text: "Что делать каждую неделю и где ставить галочку." },
+];
 
 export default function HomePage() {
   return (
     <div className="space-y-10">
-      <section className="max-w-3xl space-y-4">
-        <p className="text-sm tracking-wide text-muted-foreground uppercase">Серволюкс · Минск · декабрь 2026</p>
-        <h1 className="font-heading text-4xl leading-tight sm:text-5xl">
-          До вакансии планировщика дотягивает не диплом логиста, а неделя, посчитанная в Excel.
-        </h1>
-        <p className="text-lg leading-8 text-muted-foreground">
-          Три ссылки с rabota.by ведут в одну компанию и на две разные работы. Планировщику производства
-          нужен Excel и понимание плана, запаса и сырья. Мерчендайзеру нужна машина. Ниже маршрут на шесть
-          месяцев при 6–8 часах в неделю: два коротких платных курса, один бесплатный университетский и свой
-          файл, который можно открыть на собеседовании.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Button nativeButton={false} className="h-11 px-4" render={<Link href="/plan" />}>
-            Открыть 24 недели
-          </Button>
-          <Button nativeButton={false} variant="outline" className="h-11 px-4" render={<Link href="/courses" />}>
-            Что покупать
-          </Button>
-        </div>
-      </section>
+      <PageIntro
+        kicker="Техподдержка · без опыта · 8 декабря 2026"
+        title="Два платных курса, база Linux и сеть. Этого хватает на вакансию."
+        text="Диплом инженера-программиста для входа уже подходит. Платно: L1 за 1 490 ₽ и Support L2 за 4 990–6 990 ₽. Бесплатно и обязательно: Linux, сети и SQL. Cisco, PowerShell, 1С и курс за 29 990 ₽ не входят."
+      />
 
-      <section className="grid gap-4 md:grid-cols-2">
-        {vacancies.map((vacancy) => (
-          <Card key={vacancy.id}>
-            <CardHeader>
-              <Badge variant="outline">{vacancy.published}</Badge>
-              <CardTitle className="pt-2 text-xl">{vacancy.title}</CardTitle>
-              <p className="text-muted-foreground">{vacancy.company}</p>
-              <p className="text-sm">{vacancy.meta}</p>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <ul className="list-disc space-y-2 pl-4 text-sm leading-6">
-                {vacancy.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <a href={vacancy.href} className="text-sm underline underline-offset-4" target="_blank" rel="noopener noreferrer">
-                Текст на rabota.by
-              </a>
-            </CardContent>
-          </Card>
-        ))}
-      </section>
-
-      <section className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader>
-            <CardTitle>Бюджет, который имеет смысл</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm leading-6">
-            <p>Два курса Николая Павлова: функции и сводные. По 1 990 ₽, доступ 100 дней. Итого около 4 000 ₽.</p>
-            <p>Теория планирования — бесплатный курс «Логистика» на Лекториуме, Политех.</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Если хотите преподавателя</CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm leading-6">
-            Нетология «Excel: от основ до анализа данных» заменяет оба курса Павлова, а не дополняет их. Там
-            же Power Query, которого вакансия не требует. Цену смотрите на странице школы.
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Чего не покупать</CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm leading-6">
-            Курс про доставку из Китая, диплом переподготовки логиста на сотни часов и 1С «на всякий случай».
-            Вакансия этого не просит, а полгода уйдут мимо файла.
-          </CardContent>
-        </Card>
-      </section>
-
-      <section className="max-w-3xl space-y-3">
-        <h2 className="font-heading text-3xl">Как пользоваться</h2>
-        <ol className="list-decimal space-y-2 pl-5 leading-7">
-          <li>Прочитайте урок «Куда из этих трёх ссылок целиться», чтобы не учить продажи вместо плана.</li>
-          <li>Отмечайте недели. Галочки хранятся в браузере, аккаунт не нужен.</li>
-          <li>С четвертого месяца сверяйте Excel с ключом на странице «Кейс». Цифры учебные, это не данные Серволюкса.</li>
-          <li>На шестом месяце откликайтесь своим файлом. Контрольные суммы с этого сайта в письмо не копируйте.</li>
+      <section className="space-y-3">
+        <h2 className="font-heading text-3xl">В каком порядке</h2>
+        <ol className="space-y-3">
+          {studyPath.map((step) => (
+            <li key={step.n} className="rounded-2xl bg-card px-4 py-4 ring-1 ring-foreground/10 sm:px-5">
+              <p className="text-sm text-muted-foreground">
+                Шаг {step.n} · {step.time}
+              </p>
+              <h3 className="font-heading mt-1 text-2xl">{step.title}</h3>
+              <p className="mt-2 leading-7">{step.text}</p>
+            </li>
+          ))}
         </ol>
-        <Button nativeButton={false} variant="secondary" className="h-11 px-4" render={<Link href="/learn/kuda" />}>
-          Начать с разбора вакансий
-        </Button>
       </section>
 
-      <section className="max-w-3xl space-y-3 rounded-2xl bg-card px-5 py-5 ring-1 ring-foreground/10">
-        <h2 className="font-heading text-3xl">Техподдержка с нуля</h2>
-        <p className="leading-7 text-muted-foreground">
-          Для вакансий первой и второй линии покупаются два курса Stepik: L1 около 1 490 ₽ и Support L2 за
-          4 990–6 990 ₽. На странице плана — офис, удалёнка по Беларуси и России, книги и 12 недель.
-        </p>
-        <Button nativeButton={false} className="h-11 px-4" render={<Link href="/support" />}>
-          План по техподдержке
-        </Button>
+      <section className="overflow-x-auto rounded-2xl bg-card ring-1 ring-foreground/10">
+        <table className="w-full min-w-[36rem] text-left text-sm">
+          <caption className="px-4 py-3 text-left font-heading text-2xl">Что из вакансии чем закрывается</caption>
+          <tbody>
+            {coverage.map((row) => (
+              <tr key={row.skill} className="border-t border-border">
+                <th className="w-[40%] px-4 py-3 align-top font-medium">{row.skill}</th>
+                <td className="px-4 py-3 align-top leading-6">{row.where}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-2">
+        {pages.map((page) => (
+          <Link key={page.href} href={page.href} className="rounded-2xl bg-card px-4 py-4 ring-1 ring-foreground/10">
+            <h2 className="font-heading text-2xl">{page.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{page.text}</p>
+          </Link>
+        ))}
       </section>
     </div>
   );
