@@ -6,7 +6,17 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { courses, months, vacancies, weekCount } from "../src/lib/plan";
 import { lessons, type LessonBlock } from "../src/lib/lessons";
-import { laterVacancies, supportCourses, supportVacancies, supportWeekCount, supportWeeks } from "../src/lib/support";
+import {
+  belarusCourses,
+  laterVacancies,
+  supportCourses,
+  supportReads,
+  supportVacancies,
+  supportVideos,
+  supportWeekCount,
+  supportWeeks,
+  takeTitles,
+} from "../src/lib/support";
 
 const root = resolve(import.meta.dirname, "..");
 
@@ -204,7 +214,7 @@ writeFileSync(out, html, "utf8");
 writeFileSync("/opt/cursor/artifacts/polgoda-do-plana.html", html, "utf8");
 console.log("wrote", out, html.length);
 
-const takeTitle = { buy: "Купить один", free: "Пройти бесплатно", skip: "Не покупать" } as const;
+const takeOrder = ["buy", "free", "later", "skip"] as const;
 
 const supportHtml = `<!DOCTYPE html>
 <html lang="ru">
@@ -236,13 +246,14 @@ const supportHtml = `<!DOCTYPE html>
 <body>
   <header>
     <p class="muted">Беларусь · rabota.by · 8 декабря 2026 · файл для телефона</p>
-    <h1>Инженер техподдержки</h1>
-    <p class="lead">Одна покупка на Stepik и двенадцать недель. Галочки остаются в этом браузере. Node.js не нужен.</p>
+    <h1>Техподдержка с нуля</h1>
+    <p class="lead">Сначала заявки и Windows. Одна покупка — курс первой линии. Галочки остаются в этом браузере.</p>
     <nav>
-      <a href="polgoda-do-plana.html">План производства</a>
       <a href="#now">Вакансии</a>
-      <a href="#later">Потом</a>
       <a href="#courses">Курсы</a>
+      <a href="#belarus">Беларусь</a>
+      <a href="#read">Книги</a>
+      <a href="#watch">Видео</a>
       <a href="#weeks">Недели</a>
     </nav>
   </header>
@@ -258,6 +269,7 @@ const supportHtml = `<!DOCTYPE html>
             <p>${esc(vacancy.where)}</p>
             <p>${esc(vacancy.bar)}</p>
             <p>${esc(vacancy.note)}</p>
+            <p><a href="${esc(vacancy.href)}">Карточка</a></p>
           </article>`,
         )
         .join("")}
@@ -276,11 +288,11 @@ const supportHtml = `<!DOCTYPE html>
         .join("")}
     </section>
     <section id="courses">
-      <h2>Курсы на Stepik</h2>
-      <p>Цену сверьте на странице перед оплатой. Скидка 4&nbsp;990&nbsp;₽ вместо 6&nbsp;990&nbsp;₽ стояла 8 декабря 2026.</p>
-      ${(["buy", "free", "skip"] as const)
+      <h2>Курсы</h2>
+      <p>Цены каталога Stepik на 8 декабря 2026. Перед оплатой откройте страницу курса ещё раз.</p>
+      ${takeOrder
         .map(
-          (take) => `<h3>${takeTitle[take]}</h3>${supportCourses
+          (take) => `<h3>${takeTitles[take]}</h3>${supportCourses
             .filter((course) => course.take === take)
             .map(
               (course) => `<article>
@@ -294,9 +306,50 @@ const supportHtml = `<!DOCTYPE html>
         )
         .join("")}
     </section>
+    <section id="belarus">
+      <h2>Курсы в Беларуси</h2>
+      <p>Отдельной дешёвой техподдержки с нуля в IT-Academy и Belhard на эти даты нет.</p>
+      ${belarusCourses
+        .map(
+          (course) => `<article>
+            <p class="muted">${esc(course.when)} · ${esc(course.price)}</p>
+            <h3>${esc(course.title)}</h3>
+            <p>${esc(course.why)}</p>
+            <p><a href="${esc(course.href)}">Страница школы</a></p>
+          </article>`,
+        )
+        .join("")}
+    </section>
+    <section id="read">
+      <h2>Книги</h2>
+      ${supportReads
+        .map(
+          (book) => `<article>
+            <p class="muted">${book.take === "read" ? "Прочитать" : "Не первая покупка"} · ${esc(book.price)}</p>
+            <h3>${esc(book.title)}</h3>
+            <p>${esc(book.why)}</p>
+            <p><a href="${esc(book.href)}">Страница книги</a></p>
+          </article>`,
+        )
+        .join("")}
+    </section>
+    <section id="watch">
+      <h2>Видео</h2>
+      <p>Разборы заявок на английском. Субтитры включаются в YouTube.</p>
+      ${supportVideos
+        .map(
+          (video) => `<article>
+            <h3>${esc(video.title)}</h3>
+            <p class="muted">${esc(video.note)}</p>
+            <p>${esc(video.why)}</p>
+            <p><a href="${esc(video.href)}">Открыть</a></p>
+          </article>`,
+        )
+        .join("")}
+    </section>
     <section id="weeks">
       <h2>Двенадцать недель</h2>
-      <p>Около 6–8 часов в неделю. Отклики на третьей неделе, покупка курса на седьмой.</p>
+      <p>Около 6–8 часов в неделю. Отклики на третьей неделе, курс первой линии на четвёртой.</p>
       <p id="progress" class="muted">Отмечено 0 из ${supportWeekCount}.</p>
       <p><button type="button" id="reset">Сбросить отметки</button></p>
       ${supportWeeks

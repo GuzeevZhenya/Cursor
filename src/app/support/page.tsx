@@ -1,93 +1,103 @@
 import type { Metadata } from "next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SupportBoard } from "@/components/support-board";
-import { laterVacancies, supportCourses, supportVacancies } from "@/lib/support";
+import {
+  belarusCourses,
+  laterVacancies,
+  supportCourses,
+  supportReads,
+  supportVacancies,
+  supportVideos,
+  takeTitles,
+} from "@/lib/support";
 
 export const metadata: Metadata = {
-  title: "Техподдержка — Полгода до плана",
-  description: "Курсы Stepik и 12 недель до вакансий технической поддержки в Беларуси.",
+  title: "Техподдержка с нуля",
+  description: "План первой линии: один курс Stepik, вакансии Беларуси, книги и видео.",
 };
 
-const order = ["buy", "free", "skip"] as const;
-const titles = {
-  buy: "Купить один",
-  free: "Пройти бесплатно",
-  skip: "Не покупать",
-};
+const order = ["buy", "free", "later", "skip"] as const;
 
 export default function SupportPage() {
   return (
-    <div className="space-y-10">
-      <header className="max-w-3xl space-y-3">
-        <p className="text-sm tracking-wide text-muted-foreground uppercase">Беларусь · rabota.by · 8 декабря 2026</p>
-        <h1 className="font-heading text-4xl leading-tight">Инженер техподдержки: одна покупка и двенадцать недель</h1>
+    <div className="space-y-12">
+      <header className="max-w-3xl space-y-4">
+        <p className="text-sm tracking-wide text-muted-foreground uppercase">Первая линия · без опыта · 8 декабря 2026</p>
+        <h1 className="font-heading text-4xl leading-tight sm:text-5xl">
+          Сначала заявки и Windows. Один платный курс, не вторая линия.
+        </h1>
         <p className="text-lg leading-8 text-muted-foreground">
-          По запросу «инженер технической поддержки» в Беларуси 8 декабря 2026 открыто 26 вакансий. Шесть из
-          разобранных карточек берут без опыта: от 1 300 Br на телефоне до 3 000 Br в кассовой поддержке.
-          Вторая линия с Linux, SQL и API начинается позже. Диплом инженера-программиста для входа уже
-          достаточен. Сертификат за 30 тысяч вакансию не открывает.
+          Диплом инженера-программиста для входа уже подходит. На rabota.by 8 декабря по запросу «инженер
+          технической поддержки» было 26 вакансий, часть без опыта и с оплатой от 1 300 Br. Покупать сейчас
+          имеет смысл курс первой линии за 1 490 ₽. Курс L2, Cisco, PowerShell и живой Linux в Минске за
+          1 120 Br — после него.
         </p>
+        <nav className="flex flex-wrap gap-2 text-sm">
+          {[
+            ["#jobs", "Вакансии"],
+            ["#buy", "Что купить"],
+            ["#belarus", "Беларусь"],
+            ["#read", "Книги"],
+            ["#watch", "Видео"],
+            ["#weeks", "12 недель"],
+          ].map(([href, label]) => (
+            <a key={href} href={href} className="rounded-full bg-card px-3 py-1.5 ring-1 ring-foreground/10">
+              {label}
+            </a>
+          ))}
+        </nav>
       </header>
 
-      <section className="space-y-3">
-        <h2 className="font-heading text-3xl">Куда откликаться сейчас</h2>
+      <section id="jobs" className="space-y-4">
+        <h2 className="font-heading text-3xl">Куда откликаться, пока курса ещё нет</h2>
         <div className="grid gap-3">
           {supportVacancies.map((vacancy) => (
-            <Card key={vacancy.title + vacancy.where}>
+            <Card key={vacancy.href}>
               <CardHeader>
-                <p className="text-sm font-medium">{vacancy.pay}</p>
-                <CardTitle className="pt-2">{vacancy.title}</CardTitle>
+                <p className="text-sm leading-6 font-medium">{vacancy.pay}</p>
+                <CardTitle className="pt-1 text-xl">{vacancy.title}</CardTitle>
                 <p className="text-sm text-muted-foreground">{vacancy.where}</p>
               </CardHeader>
               <CardContent className="space-y-2 text-sm leading-6">
                 <p>{vacancy.bar}</p>
                 <p>{vacancy.note}</p>
+                <a className="underline underline-offset-4" href={vacancy.href} target="_blank" rel="noopener noreferrer">
+                  Карточка на rabota.by
+                </a>
               </CardContent>
             </Card>
           ))}
         </div>
-        <p className="max-w-3xl text-sm text-muted-foreground">
-          Карточки сняты с выдачи rabota.by. У Туссона текст сверен с описанием вакансии кассового сопровождения.
-          У остальных в открытом списке видны оплата и пометка об опыте, полный текст перед откликом нужно открыть
-          на сайте.
-        </p>
+        {laterVacancies.map((vacancy) => (
+          <p key={vacancy.title} className="max-w-3xl text-sm leading-6 text-muted-foreground">
+            {vacancy.title}: {vacancy.note}
+          </p>
+        ))}
       </section>
 
-      <section className="space-y-3">
-        <h2 className="font-heading text-3xl">Куда целиться после плана</h2>
-        <div className="grid gap-3 md:grid-cols-2">
-          {laterVacancies.map((vacancy) => (
-            <Card key={vacancy.title}>
-              <CardHeader>
-                <CardTitle>{vacancy.title}</CardTitle>
-                <p className="text-sm text-muted-foreground">{vacancy.where}</p>
-              </CardHeader>
-              <CardContent className="space-y-2 text-sm leading-6">
-                <p>{vacancy.bar}</p>
-                <p>{vacancy.note}</p>
-              </CardContent>
-            </Card>
-          ))}
+      <section id="buy" className="space-y-8">
+        <div className="max-w-3xl space-y-2">
+          <h2 className="font-heading text-3xl">Курсы Stepik, которые вы прислали</h2>
+          <p className="text-muted-foreground">
+            Цены сняты с каталога Stepik 8 декабря 2026. На странице курса скидка может отличаться. Перед
+            оплатой откройте программу ещё раз.
+          </p>
         </div>
-      </section>
-
-      <section className="space-y-6">
-        <h2 className="font-heading text-3xl">Курсы на Stepik</h2>
         {order.map((take) => (
           <div key={take} className="space-y-3">
-            <h3 className="font-heading text-2xl">{titles[take]}</h3>
+            <h3 className="font-heading text-2xl">{takeTitles[take]}</h3>
             {supportCourses
               .filter((course) => course.take === take)
               .map((course) => (
                 <Card key={course.href}>
                   <CardHeader>
                     <p className="text-sm text-muted-foreground">{course.when}</p>
-                    <CardTitle className="pt-2">{course.title}</CardTitle>
+                    <CardTitle className="pt-1 text-xl">{course.title}</CardTitle>
                     <p className="text-sm leading-6">{course.price}</p>
                   </CardHeader>
                   <CardContent className="space-y-3 text-sm leading-6">
                     <p>{course.why}</p>
-                    <a href={course.href} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                    <a className="underline underline-offset-4" href={course.href} target="_blank" rel="noopener noreferrer">
                       Страница курса
                     </a>
                   </CardContent>
@@ -97,11 +107,78 @@ export default function SupportPage() {
         ))}
       </section>
 
-      <section className="space-y-4">
+      <section id="belarus" className="space-y-3">
+        <h2 className="font-heading text-3xl">Курсы в Беларуси</h2>
+        <p className="max-w-3xl text-muted-foreground">
+          Отдельной дешёвой «техподдержки с нуля» в IT-Academy и Belhard на эти даты нет. Ближний живой курс —
+          Linux. Его имеет смысл смотреть после бесплатного Stepik, не вместо курса заявок.
+        </p>
+        {belarusCourses.map((course) => (
+          <Card key={course.title}>
+            <CardHeader>
+              <p className="text-sm text-muted-foreground">{course.when}</p>
+              <CardTitle className="pt-1 text-xl">{course.title}</CardTitle>
+              <p className="text-sm leading-6">{course.price}</p>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm leading-6">
+              <p>{course.why}</p>
+              <a className="underline underline-offset-4" href={course.href} target="_blank" rel="noopener noreferrer">
+                Страница школы
+              </a>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      <section id="read" className="space-y-3">
+        <h2 className="font-heading text-3xl">Что почитать</h2>
+        <p className="max-w-3xl text-muted-foreground">
+          Книга не заменяет пять написанных заявок. Сертификат ITIL для первой линии не нужен.
+        </p>
+        {supportReads.map((book) => (
+          <Card key={book.href}>
+            <CardHeader>
+              <p className="text-sm text-muted-foreground">{book.take === "read" ? "Одна книга, если хотите бумагу" : "Не первая покупка"}</p>
+              <CardTitle className="pt-1 text-xl">{book.title}</CardTitle>
+              <p className="text-sm leading-6">{book.price}</p>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm leading-6">
+              <p>{book.why}</p>
+              <a className="underline underline-offset-4" href={book.href} target="_blank" rel="noopener noreferrer">
+                Страница книги
+              </a>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      <section id="watch" className="space-y-3">
+        <h2 className="font-heading text-3xl">Что смотреть</h2>
+        <p className="max-w-3xl text-muted-foreground">
+          Нормальные бесплатные разборы заявок сейчас на английском. Субтитры включаются в YouTube. Русский
+          запасной путь — курс Google на Coursera из списка выше.
+        </p>
+        {supportVideos.map((video) => (
+          <Card key={video.href}>
+            <CardHeader>
+              <CardTitle className="text-xl">{video.title}</CardTitle>
+              <p className="text-sm leading-6 text-muted-foreground">{video.note}</p>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm leading-6">
+              <p>{video.why}</p>
+              <a className="underline underline-offset-4" href={video.href} target="_blank" rel="noopener noreferrer">
+                Открыть
+              </a>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      <section id="weeks" className="space-y-4">
         <h2 className="font-heading text-3xl">Двенадцать недель</h2>
         <p className="max-w-3xl text-muted-foreground">
-          Около 6–8 часов в неделю. Отклики идут на третьей неделе, покупка курса — на седьмой. Первая линия
-          учит быстрее любого введения в заявки, поэтому ждать конца плана, чтобы отправить резюме, не нужно.
+          Около 6–8 часов в неделю. Отклики на третьей неделе. Курс L1 — на четвёртой, и дальше план идёт по
+          его темпу, а не по спешке к Grafana.
         </p>
         <SupportBoard />
       </section>

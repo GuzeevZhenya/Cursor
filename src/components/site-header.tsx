@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/plan", label: "Недели" },
+  { href: "/support", label: "Поддержка" },
+  { href: "/plan", label: "План производства" },
   { href: "/learn", label: "Уроки" },
   { href: "/courses", label: "Курсы" },
   { href: "/practice", label: "Кейс" },
-  { href: "/support", label: "Поддержка" },
 ];
 
 export function SiteHeader() {
