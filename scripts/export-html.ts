@@ -8,8 +8,10 @@ import { courses, months, vacancies, weekCount } from "../src/lib/plan";
 import { lessons, type LessonBlock } from "../src/lib/lessons";
 import {
   belarusCourses,
+  coverage,
   laterVacancies,
   remoteVacancies,
+  studyPath,
   supportCourses,
   supportReads,
   supportVacancies,
@@ -247,9 +249,10 @@ const supportHtml = `<!DOCTYPE html>
 <body>
   <header>
     <p class="muted">Беларусь · rabota.by · 8 декабря 2026 · файл для телефона</p>
-    <h1>Техподдержка с нуля</h1>
-    <p class="lead">Два курса закрывают первую и вторую линию: L1 около 1&nbsp;490&nbsp;₽ и Support L2 за 4&nbsp;990–6&nbsp;990&nbsp;₽. Галочки остаются в этом браузере.</p>
+    <h1>Техподдержка: L1, L2 и база Linux</h1>
+    <p class="lead">Два платных курса, бесплатные Linux, сеть и SQL, книга и ролики. Галочки остаются в этом браузере.</p>
     <nav>
+      <a href="#path">Порядок</a>
       <a href="#now">Вакансии</a>
       <a href="#remote">Удалёнка</a>
       <a href="#courses">Курсы</a>
@@ -260,6 +263,27 @@ const supportHtml = `<!DOCTYPE html>
     </nav>
   </header>
   <main>
+    <section id="path">
+      <h2>В каком порядке учить</h2>
+      ${studyPath
+        .map(
+          (step) => `<article>
+            <p class="muted">Шаг ${esc(step.n)} · ${esc(step.time)}</p>
+            <h3>${esc(step.title)}</h3>
+            <p>${esc(step.text)}</p>
+          </article>`,
+        )
+        .join("")}
+      <h2>Что из вакансии чем закрывается</h2>
+      ${coverage
+        .map(
+          (row) => `<article>
+            <h3>${esc(row.skill)}</h3>
+            <p>${esc(row.where)}</p>
+          </article>`,
+        )
+        .join("")}
+    </section>
     <section id="now">
       <h2>Куда откликаться сейчас</h2>
       <p>По запросу «инженер технической поддержки» в Беларуси 8 декабря 2026 было 26 вакансий. Ниже те, где в выдаче опыт не требуется. Полный текст перед откликом откройте на rabota.by: в списке видны оплата и пометка об опыте, не все обязанности.</p>
