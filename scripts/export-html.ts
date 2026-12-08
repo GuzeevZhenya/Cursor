@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { courses, months, vacancies, weekCount } from "../src/lib/plan";
 import { lessons, type LessonBlock } from "../src/lib/lessons";
+import { laterVacancies, supportCourses, supportVacancies, supportWeekCount, supportWeeks } from "../src/lib/support";
 
 const root = resolve(import.meta.dirname, "..");
 
@@ -89,6 +90,7 @@ const html = `<!DOCTYPE html>
       <a href="#weeks">Недели</a>
       <a href="#lessons">Уроки</a>
       <a href="#case">Кейс</a>
+      <a href="tehpodderzhka.html">Техподдержка</a>
     </nav>
   </header>
   <main>
@@ -201,3 +203,141 @@ const out = resolve(root, "polgoda-do-plana.html");
 writeFileSync(out, html, "utf8");
 writeFileSync("/opt/cursor/artifacts/polgoda-do-plana.html", html, "utf8");
 console.log("wrote", out, html.length);
+
+const takeTitle = { buy: "Купить один", free: "Пройти бесплатно", skip: "Не покупать" } as const;
+
+const supportHtml = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Техподдержка — 12 недель</title>
+  <style>
+    :root { color-scheme: light; --ink: #2a241c; --muted: #6d6256; --line: #e4d8c8; --paper: #f6f1e7; --card: #fffdf8; --rust: #8a3d22; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "Segoe UI", "Helvetica Neue", sans-serif; }
+    header, main { width: min(760px, 100%); margin: 0 auto; padding: 16px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; font-weight: 600; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-size: 1.45rem; margin: 28px 0 8px; }
+    h3 { font-size: 1.15rem; margin: 18px 0 8px; }
+    p, li { margin: 0 0 10px; }
+    a { color: var(--rust); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    nav a { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; text-decoration: none; }
+    .lead, .muted { color: var(--muted); }
+    article, details.week { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+    label.row { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+    input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; }
+    .hours { font-weight: 400; color: var(--muted); }
+    button { background: var(--rust); color: white; border: 0; border-radius: 999px; padding: 8px 12px; font: inherit; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="muted">Беларусь · rabota.by · 8 декабря 2026 · файл для телефона</p>
+    <h1>Инженер техподдержки</h1>
+    <p class="lead">Одна покупка на Stepik и двенадцать недель. Галочки остаются в этом браузере. Node.js не нужен.</p>
+    <nav>
+      <a href="polgoda-do-plana.html">План производства</a>
+      <a href="#now">Вакансии</a>
+      <a href="#later">Потом</a>
+      <a href="#courses">Курсы</a>
+      <a href="#weeks">Недели</a>
+    </nav>
+  </header>
+  <main>
+    <section id="now">
+      <h2>Куда откликаться сейчас</h2>
+      <p>По запросу «инженер технической поддержки» в Беларуси 8 декабря 2026 было 26 вакансий. Ниже те, где в выдаче опыт не требуется. Полный текст перед откликом откройте на rabota.by: в списке видны оплата и пометка об опыте, не все обязанности.</p>
+      ${supportVacancies
+        .map(
+          (vacancy) => `<article>
+            <p class="muted">${esc(vacancy.pay)}</p>
+            <h3>${esc(vacancy.title)}</h3>
+            <p>${esc(vacancy.where)}</p>
+            <p>${esc(vacancy.bar)}</p>
+            <p>${esc(vacancy.note)}</p>
+          </article>`,
+        )
+        .join("")}
+    </section>
+    <section id="later">
+      <h2>Куда целиться после плана</h2>
+      ${laterVacancies
+        .map(
+          (vacancy) => `<article>
+            <h3>${esc(vacancy.title)}</h3>
+            <p class="muted">${esc(vacancy.where)}</p>
+            <p>${esc(vacancy.bar)}</p>
+            <p>${esc(vacancy.note)}</p>
+          </article>`,
+        )
+        .join("")}
+    </section>
+    <section id="courses">
+      <h2>Курсы на Stepik</h2>
+      <p>Цену сверьте на странице перед оплатой. Скидка 4&nbsp;990&nbsp;₽ вместо 6&nbsp;990&nbsp;₽ стояла 8 декабря 2026.</p>
+      ${(["buy", "free", "skip"] as const)
+        .map(
+          (take) => `<h3>${takeTitle[take]}</h3>${supportCourses
+            .filter((course) => course.take === take)
+            .map(
+              (course) => `<article>
+                <p class="muted">${esc(course.when)} · ${esc(course.price)}</p>
+                <h3>${esc(course.title)}</h3>
+                <p>${esc(course.why)}</p>
+                <p><a href="${esc(course.href)}">Страница курса</a></p>
+              </article>`,
+            )
+            .join("")}`,
+        )
+        .join("")}
+    </section>
+    <section id="weeks">
+      <h2>Двенадцать недель</h2>
+      <p>Около 6–8 часов в неделю. Отклики на третьей неделе, покупка курса на седьмой.</p>
+      <p id="progress" class="muted">Отмечено 0 из ${supportWeekCount}.</p>
+      <p><button type="button" id="reset">Сбросить отметки</button></p>
+      ${supportWeeks
+        .map(
+          (week) => `<details class="week">
+            <summary>${esc(week.title)} <span class="hours">${esc(week.hours)}</span></summary>
+            <label class="row"><input type="checkbox" data-week="${esc(week.id)}"> Отметить неделю</label>
+            <ul>${week.tasks.map((task) => `<li>${esc(task)}</li>`).join("")}</ul>
+            <p><strong>Готово, когда: </strong>${esc(week.doneWhen)}</p>
+          </details>`,
+        )
+        .join("")}
+    </section>
+  </main>
+  <script>
+    const KEY = "support-weeks-v1";
+    const progress = document.getElementById("progress");
+    const boxes = [...document.querySelectorAll("[data-week]")];
+    function read() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+    }
+    function write(ids) { localStorage.setItem(KEY, JSON.stringify(ids)); }
+    function paint() {
+      const ids = new Set(read());
+      boxes.forEach((box) => { box.checked = ids.has(box.dataset.week); });
+      progress.textContent = "Отмечено " + ids.size + " из " + boxes.length + ".";
+    }
+    boxes.forEach((box) => box.addEventListener("change", () => {
+      const ids = new Set(read());
+      if (box.checked) ids.add(box.dataset.week); else ids.delete(box.dataset.week);
+      write([...ids]);
+      paint();
+    }));
+    document.getElementById("reset").addEventListener("click", () => { localStorage.removeItem(KEY); paint(); });
+    paint();
+  </script>
+</body>
+</html>
+`;
+
+const supportOut = resolve(root, "tehpodderzhka.html");
+writeFileSync(supportOut, supportHtml, "utf8");
+writeFileSync("/opt/cursor/artifacts/tehpodderzhka.html", supportHtml, "utf8");
+console.log("wrote", supportOut, supportHtml.length);

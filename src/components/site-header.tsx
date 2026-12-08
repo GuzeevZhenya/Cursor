@@ -9,6 +9,7 @@ const links = [
   { href: "/learn", label: "Уроки" },
   { href: "/courses", label: "Курсы" },
   { href: "/practice", label: "Кейс" },
+  { href: "/support", label: "Поддержка" },
 ];
 
 export function SiteHeader() {

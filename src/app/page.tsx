@@ -93,6 +93,18 @@ export default function HomePage() {
           Начать с разбора вакансий
         </Button>
       </section>
+
+      <section className="max-w-3xl space-y-3 rounded-2xl bg-card px-5 py-5 ring-1 ring-foreground/10">
+        <h2 className="font-heading text-3xl">Второй маршрут: техподдержка</h2>
+        <p className="leading-7 text-muted-foreground">
+          Если целиться не в план производства, а в инженера технической поддержки, в Беларуси есть вакансии без
+          опыта на 1 300–3 000 Br. Покупать имеет смысл один курс Stepik на вторую линию, около 4 990 ₽. План на
+          12 недель и список вакансий — отдельной страницей.
+        </p>
+        <Button nativeButton={false} className="h-11 px-4" render={<Link href="/support" />}>
+          План по техподдержке
+        </Button>
+      </section>
     </div>
   );
 }
