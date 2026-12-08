@@ -137,7 +137,7 @@ const html = `<!DOCTYPE html>
       ${supportReads
         .map(
           (book) => `<article>
-            <p class="muted">${book.take === "read" ? "Прочитать" : "Не первая покупка"} · ${esc(book.price)}</p>
+            <p class="muted">${book.take === "read" ? "Имеет смысл" : book.take === "extra" ? "Бумага сверх бесплатного курса" : "Не покупать сейчас"} · ${esc(book.price)}</p>
             <h3>${esc(book.title)}</h3>
             <p>${esc(book.why)}</p>
             <p><a href="${esc(book.href)}">Страница книги</a></p>

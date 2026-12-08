@@ -52,7 +52,9 @@ export function BookList({ items }: { items: SupportRead[] }) {
       {items.map((book) => (
         <Card key={book.href}>
           <CardHeader>
-            <p className="text-sm text-muted-foreground">{book.take === "read" ? "Прочитать" : "Не первая покупка"}</p>
+            <p className="text-sm text-muted-foreground">
+              {book.take === "read" ? "Имеет смысл" : book.take === "extra" ? "Бумага сверх бесплатного курса" : "Не покупать сейчас"}
+            </p>
             <CardTitle className="pt-1 text-xl">{book.title}</CardTitle>
             <p className="text-sm leading-6">{book.price}</p>
           </CardHeader>
