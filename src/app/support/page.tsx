@@ -4,6 +4,7 @@ import { SupportBoard } from "@/components/support-board";
 import {
   belarusCourses,
   laterVacancies,
+  remoteVacancies,
   supportCourses,
   supportReads,
   supportVacancies,
@@ -27,14 +28,14 @@ export default function SupportPage() {
           Сначала заявки и Windows. Один платный курс, не вторая линия.
         </h1>
         <p className="text-lg leading-8 text-muted-foreground">
-          Диплом инженера-программиста для входа уже подходит. На rabota.by 8 декабря по запросу «инженер
-          технической поддержки» было 26 вакансий, часть без опыта и с оплатой от 1 300 Br. Покупать сейчас
-          имеет смысл курс первой линии за 1 490 ₽. Курс L2, Cisco, PowerShell и живой Linux в Минске за
-          1 120 Br — после него.
+          Диплом инженера-программиста для входа уже подходит. Для вакансий первой и второй линии хватает двух
+          курсов Stepik: L1 за 1 490 ₽ и Support L2 за 4 990–6 990 ₽. Вместе около 6 500–8 500 ₽. Cisco,
+          PowerShell, 1С и профессия за 29 990 ₽ в эту пару не входят.
         </p>
         <nav className="flex flex-wrap gap-2 text-sm">
           {[
             ["#jobs", "Вакансии"],
+            ["#remote", "Удалёнка"],
             ["#buy", "Что купить"],
             ["#belarus", "Беларусь"],
             ["#read", "Книги"],
@@ -63,6 +64,30 @@ export default function SupportPage() {
                 <p>{vacancy.note}</p>
                 <a className="underline underline-offset-4" href={vacancy.href} target="_blank" rel="noopener noreferrer">
                   Карточка на rabota.by
+                </a>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <h2 id="remote" className="font-heading text-3xl">Удалённо: Беларусь и Россия</h2>
+        <p className="max-w-3xl text-muted-foreground">
+          На rabota.by 8 декабря фильтр «удалённо» по названию «технической поддержки» дал 8 вакансий в
+          Беларуси. На hh.ru по России с фильтрами «удалённо» и «без опыта» — 197. Ниже те карточки, которые
+          открыты целиком, а не весь список call-центра.
+        </p>
+        <div className="grid gap-3">
+          {remoteVacancies.map((vacancy) => (
+            <Card key={vacancy.href}>
+              <CardHeader>
+                <p className="text-sm leading-6 font-medium">{vacancy.pay}</p>
+                <CardTitle className="pt-1 text-xl">{vacancy.title}</CardTitle>
+                <p className="text-sm text-muted-foreground">{vacancy.where}</p>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm leading-6">
+                <p>{vacancy.bar}</p>
+                <p>{vacancy.note}</p>
+                <a className="underline underline-offset-4" href={vacancy.href} target="_blank" rel="noopener noreferrer">
+                  Карточка
                 </a>
               </CardContent>
             </Card>

@@ -9,6 +9,7 @@ import { lessons, type LessonBlock } from "../src/lib/lessons";
 import {
   belarusCourses,
   laterVacancies,
+  remoteVacancies,
   supportCourses,
   supportReads,
   supportVacancies,
@@ -247,9 +248,10 @@ const supportHtml = `<!DOCTYPE html>
   <header>
     <p class="muted">Беларусь · rabota.by · 8 декабря 2026 · файл для телефона</p>
     <h1>Техподдержка с нуля</h1>
-    <p class="lead">Сначала заявки и Windows. Одна покупка — курс первой линии. Галочки остаются в этом браузере.</p>
+    <p class="lead">Два курса закрывают первую и вторую линию: L1 около 1&nbsp;490&nbsp;₽ и Support L2 за 4&nbsp;990–6&nbsp;990&nbsp;₽. Галочки остаются в этом браузере.</p>
     <nav>
       <a href="#now">Вакансии</a>
+      <a href="#remote">Удалёнка</a>
       <a href="#courses">Курсы</a>
       <a href="#belarus">Беларусь</a>
       <a href="#read">Книги</a>
@@ -262,6 +264,22 @@ const supportHtml = `<!DOCTYPE html>
       <h2>Куда откликаться сейчас</h2>
       <p>По запросу «инженер технической поддержки» в Беларуси 8 декабря 2026 было 26 вакансий. Ниже те, где в выдаче опыт не требуется. Полный текст перед откликом откройте на rabota.by: в списке видны оплата и пометка об опыте, не все обязанности.</p>
       ${supportVacancies
+        .map(
+          (vacancy) => `<article>
+            <p class="muted">${esc(vacancy.pay)}</p>
+            <h3>${esc(vacancy.title)}</h3>
+            <p>${esc(vacancy.where)}</p>
+            <p>${esc(vacancy.bar)}</p>
+            <p>${esc(vacancy.note)}</p>
+            <p><a href="${esc(vacancy.href)}">Карточка</a></p>
+          </article>`,
+        )
+        .join("")}
+    </section>
+    <section id="remote">
+      <h2>Удалённо</h2>
+      <p>Беларусь, фильтр «удалённо», 8 вакансий на 8 декабря 2026. Россия, hh, «удалённо» и «без опыта»: 197 вакансий. Ниже разобранные карточки.</p>
+      ${remoteVacancies
         .map(
           (vacancy) => `<article>
             <p class="muted">${esc(vacancy.pay)}</p>

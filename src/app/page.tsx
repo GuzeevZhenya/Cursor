@@ -97,9 +97,8 @@ export default function HomePage() {
       <section className="max-w-3xl space-y-3 rounded-2xl bg-card px-5 py-5 ring-1 ring-foreground/10">
         <h2 className="font-heading text-3xl">Техподдержка с нуля</h2>
         <p className="leading-7 text-muted-foreground">
-          Для первой работы без опыта покупается один курс Stepik на первую линию, около 1 490 ₽. Курс второй
-          линии, Cisco и живой Linux в Минске остаются на потом. На странице плана — вакансии Беларуси, книги,
-          видео и 12 недель.
+          Для вакансий первой и второй линии покупаются два курса Stepik: L1 около 1 490 ₽ и Support L2 за
+          4 990–6 990 ₽. На странице плана — офис, удалёнка по Беларуси и России, книги и 12 недель.
         </p>
         <Button nativeButton={false} className="h-11 px-4" render={<Link href="/support" />}>
           План по техподдержке
