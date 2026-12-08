@@ -8,6 +8,7 @@ import {
   belarusCourses,
   coverage,
   laterVacancies,
+  roleDuties,
   remoteVacancies,
   studyPath,
   supportCourses,
@@ -81,7 +82,7 @@ const html = `<!DOCTYPE html>
   <header>
     <p class="muted">Техподдержка · 8 декабря 2026 · файл для телефона</p>
     <h1>L1, L2 и база Linux</h1>
-    <p class="lead">Два платных курса, бесплатные Linux, сеть и SQL, вакансии, книга и ролики. Галочки остаются в этом браузере.</p>
+    <p class="lead">Два платных курса на обязанности L1 и L2. Linux, сеть и SQL бесплатно. Галочки остаются в этом браузере.</p>
     <nav>
       <a href="#path">Порядок</a>
       <a href="#jobs">Вакансии</a>
@@ -94,6 +95,15 @@ const html = `<!DOCTYPE html>
   </header>
   <main>
     <section id="path">
+      <h2>Что делает инженер</h2>
+      ${roleDuties
+        .map(
+          (role) => `<article>
+            <h3>${esc(role.line)}</h3>
+            <ul>${role.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+          </article>`,
+        )
+        .join("")}
       <h2>В каком порядке учить</h2>
       ${studyPath
         .map(
@@ -104,7 +114,7 @@ const html = `<!DOCTYPE html>
           </article>`,
         )
         .join("")}
-      <h2>Что из вакансии чем закрывается</h2>
+      <h2>Какая обязанность чем закрывается</h2>
       ${coverage.map((row) => `<article><h3>${esc(row.skill)}</h3><p>${esc(row.where)}</p></article>`).join("")}
     </section>
     <section id="jobs">
@@ -119,7 +129,7 @@ const html = `<!DOCTYPE html>
     </section>
     <section id="courses">
       <h2>Курсы</h2>
-      <p>Цены каталога Stepik на 8 декабря 2026. Перед оплатой откройте страницу ещё раз.</p>
+      <p>На обязанности L1 и L2 оплачиваются два курса. Цены каталога Stepik на 8 декабря 2026, перед оплатой откройте страницу ещё раз.</p>
       ${takeOrder
         .map(
           (take) =>
